@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff8fa3" />
+  <title>Trex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --pink:#ff8fa3;
+      --pink2:#ff5fa2;
+      --bg:#ffe6eb;
+      --txt:#4a4a4a;
+      --glass:rgba(255,255,255,.82);
+      --line:rgba(0,0,0,.08);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family:'Baloo 2', cursive;
+      background: var(--bg);
+      background-image: radial-gradient(var(--pink) 1px, transparent 1px);
+      background-size: 20px 20px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      height: calc(var(--vh, 1vh) * 100);
+      min-height: calc(var(--vh, 1vh) * 100);
+      overflow:hidden;
+      -webkit-tap-highlight-color: transparent;
+      font-size:14px;
+    }
+
+    .frame{
+      width: min(340px, calc(100vw - 16px));
+      height: min(84vh, calc((var(--vh, 1vh) * 100) - 16px));
+      border: 10px solid var(--pink);
+      border-radius: 45px;
+      background: #fff;
+      box-shadow: 0 15px 40px rgba(255,143,163,.5);
+      overflow:hidden;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .top{
+      padding:12px 16px;
+      background: var(--pink);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex:0 0 auto;
+      position:relative;
+      z-index:2;
+    }
+    .top img{
+      width:40px;height:40px;border-radius:50%;
+      border:2px solid #fff; object-fit:cover;
+      flex:0 0 auto;
+    }
+    .top h2{ margin:0; font-size:1.05rem; font-weight:900; line-height:1.1; }
+    .top p{ margin:0; font-size:.75rem; opacity:.9; }
+
+    .screen{
+      flex:1 1 auto;
+      min-height:0;
+      position:relative;
+      background: url('wall.jpg') no-repeat center center;
+      background-size:cover;
+      overflow:hidden;
+    }
+
+    /* ====== BLUR SEMUA YANG LAIN ====== */
+    .screen::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: rgba(255,255,255,.40);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index:0;
+    }
+
+    /* Panel tetap tajam (nggak ikut blur) */
+    .panel{
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform: translate(-50%, -50%);
+      width: calc(100% - 32px);
+      max-width: 290px;
+      z-index:1;
+
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(255,143,163,.22);
+      padding: 14px;
+    }
+
+    .badge{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .badge .title{
+      font-weight: 900;
+      color: var(--txt);
+      font-size: 1.0rem;
+      margin:0;
+      line-height:1.1;
+    }
+    .badge .sub{
+      margin:2px 0 0;
+      color: rgba(74,74,74,.78);
+      font-size:.82rem;
+      line-height:1.2;
+    }
+
+    .ring{
+      width:42px; height:42px;
+      border-radius:50%;
+      background:
+        conic-gradient(from 0deg, var(--pink), var(--pink2), var(--pink), rgba(255,143,163,.2));
+      mask: radial-gradient(circle at center, transparent 55%, #000 56%);
+      -webkit-mask: radial-gradient(circle at center, transparent 55%, #000 56%);
+      animation: spin 1s linear infinite;
+      flex:0 0 auto;
+      box-shadow: 0 12px 22px rgba(255,95,162,.22);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .scanbox{
+      position:relative;
+      border-radius:18px;
+      border:1px dashed rgba(255,95,162,.35);
+      background: rgba(255,255,255,.78);
+      padding:14px 12px 12px;
+      overflow:hidden;
+    }
+
+    .avatarWrap{
+      width:84px; height:84px;
+      margin: 0 auto 10px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255,143,163,.30), rgba(255,95,162,.20));
+      display:grid;
+      place-items:center;
+      position:relative;
+      box-shadow: 0 16px 30px rgba(255,143,163,.18);
+    }
+    .avatarWrap img{
+      width:70px; height:70px;
+      border-radius:18px;
+      border:2px solid rgba(255,255,255,.85);
+      object-fit:cover;
+      background:#fff;
+    }
+
+    .scanline{
+      position:absolute;
+      left:10px; right:10px;
+      top:-14px;
+      height:10px;
+      background: linear-gradient(90deg, transparent, rgba(255,95,162,.55), transparent);
+      filter: blur(.2px);
+      animation: scan 1.35s ease-in-out infinite;
+    }
+    @keyframes scan{
+      0%{ transform: translateY(0); opacity:.0; }
+      12%{ opacity:1; }
+      55%{ opacity:1; }
+      100%{ transform: translateY(140px); opacity:0; }
+    }
+
+    .steps{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .step{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:14px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(0,0,0,.06);
+      color: rgba(74,74,74,.82);
+      font-size:.82rem;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: rgba(255,143,163,.35);
+      flex:0 0 auto;
+      box-shadow: 0 10px 18px rgba(255,143,163,.18);
+    }
+    .step.done{
+      color: var(--txt);
+      border-color: rgba(255,95,162,.18);
+      background: rgba(255,255,255,.92);
+    }
+    .step.done .dot{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+    }
+
+    .foot{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .hint{
+      font-size:.76rem;
+      color: rgba(74,74,74,.72);
+      line-height:1.15;
+      margin:0;
+    }
+    .btn{
+      border:none;
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      font-family:inherit;
+      font-weight:900;
+      font-size:.82rem;
+      cursor:pointer;
+      box-shadow: 0 14px 26px rgba(255,95,162,.22);
+      touch-action: manipulation;
+      flex:0 0 auto;
+    }
+    .btn:active{ transform: scale(.98); }
+  </style>
+</head>
+
+<body>
+  <div class="frame">
+    <div class="top">
+      <img src="cp.jpg" alt="Profile" />
+      <div>
+        <h2>Trex 🦖</h2>
+        <p id="status">Mas lagi bukain pintu…</p>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="panel">
+        <div class="badge">
+          <div>
+            <p class="title">Love Gate Scanner</p>
+            <p class="sub">Bentar ya… lagi dicek dulu biar aman</p>
+          </div>
+          <div class="ring" aria-hidden="true"></div>
+        </div>
+
+        <div class="scanbox">
+          <div class="scanline" aria-hidden="true"></div>
+
+          <div class="avatarWrap">
+            <img src="cp.jpg" alt="Scan" />
+          </div>
+
+          <ul class="steps" id="steps">
+            <li class="step" id="s1"><span class="dot"></span>Nyambungin ke chat mas…</li>
+            <li class="step" id="s2"><span class="dot"></span>Nyari sinyal…</li>
+            <li class="step" id="s3"><span class="dot"></span>Nyusun kalimat…</li>
+            <li class="step" id="s4"><span class="dot"></span>Siap masuk! 🤍</li>
+          </ul>
+
+          <div class="foot">
+            <p class="hint">Kalau lama, klik tombolnya ya.</p>
+            <button class="btn" id="go">Masuk ➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Android VH fix
+    function setVh(){
+      document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+    }
+    setVh();
+    window.addEventListener('resize', setVh);
+
+    const NEXT_PAGE = "dino.html";
+
+    const status = document.getElementById('status');
+    const s1 = document.getElementById('s1');
+    const s2 = document.getElementById('s2');
+    const s3 = document.getElementById('s3');
+    const s4 = document.getElementById('s4');
+    const go = document.getElementById('go');
+
+    function markDone(el){ el.classList.add('done'); }
+    function toChat(){ window.location.href = NEXT_PAGE; }
+
+    go.addEventListener('click', toChat);
+
+    setTimeout(() => { markDone(s1); status.textContent = "Nyambung…"; }, 450);
+    setTimeout(() => { markDone(s2); status.textContent = "Dikit lagi…"; }, 900);
+    setTimeout(() => { markDone(s3); status.textContent = "Hampir…"; }, 1350);
+    setTimeout(() => { markDone(s4); status.textContent = "Berhasil!"; }, 1650);
+    setTimeout(toChat, 2000);
+
+    window.addEventListener('pageshow', () => {
+      setTimeout(toChat, 2000);
+    });
+  </script>
+</body>
+</html>

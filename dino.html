@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Spesial For Alexza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --pink-phone:#ff8fa3;
+      --pink-light:#ffe6eb;
+      --bubble-him:rgba(255,255,255,.95);
+      --bubble-me:#ff8fa3;
+      --text-color:#4a4a4a;
+    }
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family:'Baloo 2', cursive;
+      background-color:var(--pink-light);
+      background-image:radial-gradient(var(--pink-phone) 1px, transparent 1px);
+      background-size:20px 20px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      height: calc(var(--vh, 1vh) * 100);
+      min-height: calc(var(--vh, 1vh) * 100);
+
+      overflow:hidden;
+      -webkit-tap-highlight-color: transparent;
+      font-size:14px;
+    }
+
+    /* ====== STAGE biar bisa tempelin "sticker" kayak gambar kamu ====== */
+    .stage{
+      position:relative;
+      width: min(420px, 100vw);
+      height: min(92vh, calc((var(--vh, 1vh) * 100)));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none; /* biar yang bisa diklik tetap chat */
+    }
+
+    .sticker{
+      position:absolute;
+      z-index:50;
+      pointer-events:none;
+      user-select:none;
+      filter: drop-shadow(0 10px 18px rgba(255,143,163,.28));
+      transform: translateZ(0);
+      opacity:.95;
+    }
+
+    /* kalau kamu mau pakai PNG/GIF: ganti div ke <img class="sticker sticker-star" src="star.png"> dll */
+    .sticker-star{
+      top: 10px;
+      right: 8px;
+      font-size: clamp(30px, 15vw, 60px);
+      animation: bob 2.6s ease-in-out infinite;
+    }
+    .sticker-cat{
+      left: -6px;
+      top: 46%;
+      font-size: clamp(30px, 14vw, 55px);
+      animation: bob2 3.1s ease-in-out infinite;
+    }
+
+    @keyframes bob{
+      0%,100%{ transform: translateY(0) rotate(-3deg); }
+      50%{ transform: translateY(-10px) rotate(3deg); }
+    }
+    @keyframes bob2{
+      0%,100%{ transform: translateY(0) rotate(2deg); }
+      50%{ transform: translateY(-12px) rotate(-2deg); }
+    }
+
+    /* ====== PHONE FRAME ====== */
+    .phone-frame{
+      pointer-events:auto; /* aktifkan klik di dalam phone */
+      width: min(340px, calc(100vw - 16px));
+      height: min(84vh, calc((var(--vh, 1vh) * 100) - 16px));
+
+      background:#fff;
+      border:10px solid var(--pink-phone);
+      border-radius:45px;
+      box-shadow:0 15px 40px rgba(255,143,163,.5);
+
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      position:relative;
+      z-index:10;
+    }
+
+    .chat-header{
+      background:var(--pink-phone);
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      color:#fff;
+      z-index:10;
+      flex: 0 0 auto;
+    }
+
+    .avatar{
+      width:40px; height:40px;
+      border-radius:50%;
+      border:2px solid #fff;
+      object-fit:cover;
+      margin-right:10px;
+      flex: 0 0 auto;
+    }
+
+    .header-info h2{
+      margin:0;
+      font-size:1.05rem;
+      font-weight:800;
+      line-height:1.1;
+    }
+    .header-info p{
+      margin:0;
+      font-size:.75rem;
+      opacity:.9;
+    }
+
+    .chat-area{
+      flex:1 1 auto;
+      min-height:0;
+      padding:16px;
+      overflow-y:auto;
+
+      background:url('wall.jpg') no-repeat center center;
+      background-size:cover;
+
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+
+      scroll-behavior:smooth;
+      position:relative;
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;
+    }
+
+    .chat-area::before{
+      content:"";
+      position:absolute; inset:0;
+      background:rgba(255,255,255,.2);
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .message{
+      max-width:80%;
+      padding:8px 14px;
+      border-radius:16px;
+      font-size:.85rem;
+      line-height:1.35;
+      position:relative;
+      z-index:1;
+      animation:popUp .28s ease;
+      box-shadow:0 2px 5px rgba(0,0,0,.10);
+      word-break:break-word;
+    }
+    @keyframes popUp{
+      from{ transform:translateY(8px); opacity:0; }
+      to{ transform:translateY(0); opacity:1; }
+    }
+
+    .message.him{
+      align-self:flex-start;
+      background:var(--bubble-him);
+      color:var(--text-color);
+      border-bottom-left-radius:4px;
+    }
+    .message.me{
+      align-self:flex-end;
+      background:var(--bubble-me);
+      color:#fff;
+      border-bottom-right-radius:4px;
+    }
+
+    .image-bubble{
+      background:#fff !important;
+      padding:6px !important;
+      max-width:200px;
+    }
+    .image-bubble img{
+      width:100%;
+      border-radius:12px;
+      display:block;
+    }
+
+    /* AUDIO */
+    .audio-bubble{
+      background: transparent !important;
+      padding:0 !important;
+      max-width: 280px;
+      box-shadow:none;
+    }
+    .audio-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.85));
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 16px;
+      padding: 8px 8px;
+      box-shadow: 0 14px 30px rgba(255,143,163,.18);
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .icon-btn{
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.08);
+      background: #fff;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      box-shadow: 0 10px 18px rgba(0,0,0,.06);
+      flex: 0 0 auto;
+      touch-action: manipulation;
+    }
+    .icon-btn:active{ transform: scale(.98); }
+    .icon-btn.play{
+      background: linear-gradient(135deg, rgba(255,143,163,1), rgba(255,95,162,1));
+      border-color: rgba(255,95,162,.35);
+      box-shadow: 0 14px 26px rgba(255,95,162,.22);
+    }
+    .icon-btn.play svg{ fill:#fff; }
+
+    .audio-info{
+      flex:1;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+    }
+    .audio-title{
+      font-weight:900;
+      font-size:.85rem;
+      color:var(--text-color);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .audio-time{
+      display:flex;
+      justify-content:space-between;
+      font-size:.72rem;
+      color: rgba(74,74,74,.70);
+      margin-top:-2px;
+    }
+    .audio-seek{
+      width:100%;
+      -webkit-appearance:none;
+      appearance:none;
+      height:8px;
+      border-radius:999px;
+      outline:none;
+      cursor:pointer;
+      background: linear-gradient(to right, var(--pink-phone) var(--p,0%), rgba(255,143,163,.18) var(--p,0%));
+      border: 1px solid rgba(0,0,0,.06);
+      touch-action: pan-x;
+    }
+    .audio-seek::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      appearance:none;
+      width:14px;height:14px;
+      border-radius:50%;
+      background:#fff;
+      border:3px solid var(--pink-phone);
+      box-shadow:0 10px 18px rgba(0,0,0,.10);
+      margin-top:-3px;
+    }
+    .audio-seek::-moz-range-thumb{
+      width:14px;height:14px;
+      border-radius:50%;
+      background:#fff;
+      border:3px solid var(--pink-phone);
+      box-shadow:0 10px 18px rgba(0,0,0,.10);
+    }
+    .audio-seek::-webkit-slider-runnable-track{ height:8px; border-radius:999px; background:transparent; }
+    .audio-seek::-moz-range-track{ height:8px; border-radius:999px; background:transparent; }
+
+    .typing{
+      align-self:flex-start;
+      background:#fff;
+      padding:7px 12px;
+      border-radius:18px;
+      display:none;
+      z-index:1;
+      box-shadow:0 2px 5px rgba(0,0,0,.10);
+      position:relative;
+    }
+    .dot{
+      width:6px; height:6px;
+      background:#ffb7c5;
+      border-radius:50%;
+      animation:bounce 1.4s infinite;
+      margin:0 2px;
+      display:inline-block;
+    }
+    @keyframes bounce{
+      0%,80%,100%{ transform:scale(0); }
+      40%{ transform:scale(1); }
+    }
+
+    .input-bar{
+      flex:0 0 auto;
+      position:sticky;
+      bottom:0;
+      padding:12px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      border-top:1px solid #eee;
+      z-index:20;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+    input{
+      flex:1;
+      height:46px;
+      line-height:46px;
+      padding:0 16px;
+      border-radius:25px;
+      border:1px solid #ddd;
+      outline:none;
+      font-family:inherit;
+      font-size:14px;
+      -webkit-appearance:none;
+      appearance:none;
+    }
+    .send-btn{
+      background:var(--pink-phone);
+      border:none;
+      color:#fff;
+      width:40px;height:40px;
+      border-radius:50%;
+      margin-left:10px;
+      cursor:pointer;
+      font-size:1.05rem;
+      touch-action: manipulation;
+    }
+    .send-btn:active{ transform:scale(.98); }
+  </style>
+</head>
+
+<body>
+  <audio id="lagu" preload="metadata" playsinline>
+    <source src="raim.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="stage">
+    <!-- STICKER KAYAK GAMBAR KAMU (bisa ganti jadi <img src="...">) -->
+    <div class="sticker sticker-star">⭐</div>
+    <div class="sticker sticker-cat">🐱</div>
+
+    <div class="phone-frame">
+      <div class="chat-header">
+        <img src="cp.jpg" alt="Profile" class="avatar">
+        <div class="header-info">
+          <h2>Trex 🦖</h2>
+          <p id="statusTxt">Online</p>
+        </div>
+      </div>
+
+      <div class="chat-area" id="chatArea">
+        <div class="message him">Selamat datang 👋</div>
+        <div class="message him">Silahkan sebut nama panggilanmu sebelum memulai chat.</div>
+
+        <div class="typing" id="typing">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+
+      <div class="input-bar" id="inputContainer">
+        <input type="text" id="inputPesan" placeholder="Kalo gagal ga bisa lanjut..." autocomplete="off">
+        <button class="send-btn" id="btnKirim">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Android VH fix
+    function setVh(){
+      document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+    }
+    setVh();
+    window.addEventListener('resize', setVh);
+
+    const chatArea = document.getElementById('chatArea');
+    const inputPesan = document.getElementById('inputPesan');
+    const btnKirim = document.getElementById('btnKirim');
+    const typing = document.getElementById('typing');
+    const lagu = document.getElementById('lagu');
+    const inputContainer = document.getElementById('inputContainer');
+    const statusTxt = document.getElementById('statusTxt');
+
+    const PLAY_SVG = `
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5v14l11-7z"></path>
+      </svg>`;
+    const PAUSE_SVG = `
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 5h4v14H6zM14 5h4v14h-4z"></path>
+      </svg>`;
+
+    const pesanMas = [
+      { type: 'audio', content: "raim.mp3", title: "Sambil di dengerin ya 🎧" },
+      { type: 'text',  content: "Mas ngga tahu harus mulai dari mana, tapi kehadiran za di hidup mas adalah anugerah yang selalu mas syukuri. ❤️" },
+      { type: 'text',  content: "Terima kasih udah sabar ya ngadepin sifat mas yang tiap hari ngeselin, ga peka, dan suka jailin zaa terus..." },
+      { type: 'text',  content: "Tapi Za selalu bertahan. Makasih ya sayang." },
+      { type: 'image', content: "foto.gif" },
+      { type: 'text',  content: "Sama za, mas belajar arti bersyukur. Za adalah tempat mas pulang, tempat mas merasa diterima apa adanya." },
+      { type: 'text',  content: "Kalau suatu hari mas keliatan capek, tolong tetap genggam tangan mas ya? Karena selama ada za, mas punya alasan untuk bertahan. 🤝" },
+      { type: 'text',  content: "Mas janji bakal setia dan terus memilih za di hari yang mudah maupun yang berat." },
+      { type: 'text',  content: "Mas sayang za, lebih dari yang bisa mas ucapkan disini ❤️❤️👊👊" },
+      { type: 'text',  content: "I Love U So Much Dinoo❤️" }
+    ];
+
+    let verified = false;
+    let wrongCount = 0; // 0: belum salah, 1: sudah 1x salah, 2: sudah 2x salah, >=3: lock
+    let index = 0;
+
+    let audioPlaying = false;
+    let audioUI = null;
+    let seeking = false;
+
+    function scrollBawah(){ chatArea.scrollTop = chatArea.scrollHeight; }
+
+    function addBubble(side, text){
+      const div = document.createElement('div');
+      div.className = 'message ' + side;
+      div.innerText = text;
+      chatArea.insertBefore(div, typing);
+      scrollBawah();
+      return div;
+    }
+
+    function setTyping(on){
+      typing.style.display = on ? "block" : "none";
+      statusTxt.innerText = on ? "Mengetik..." : "Online";
+      scrollBawah();
+    }
+
+    function normalize(s){
+      return (s || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isValidNickname(s){
+      const n = normalize(s);
+      if(!n) return false;
+
+      const tokens = n.split(" ");
+      const hasDino = tokens.some(t => /^dino+$/.test(t) || /^dino+o+$/.test(t) || /^dinoo+$/.test(t));
+      const hasZa   = tokens.some(t => /^za+$/.test(t));
+      const orderOk = /dino+.*za+/.test(n);
+
+      return (hasDino && hasZa) || orderOk;
+    }
+
+    function fmtTime(sec){
+      if(!isFinite(sec) || sec < 0) sec = 0;
+      sec = Math.floor(sec);
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${String(s).padStart(2,'0')}`;
+    }
+
+    function setPlayIcon(playing){
+      if(!audioUI) return;
+      audioUI.btnPlay.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+    }
+
+    function updateSeekUI(){
+      if(!audioUI) return;
+      const dur = lagu.duration || 0;
+      const cur = lagu.currentTime || 0;
+
+      audioUI.tCur.textContent = fmtTime(cur);
+      audioUI.tDur.textContent = dur ? fmtTime(dur) : "0:00";
+
+      if(dur > 0){
+        const pct = Math.min(100, Math.max(0, (cur / dur) * 100));
+        audioUI.seek.value = Math.round(pct * 10);
+        audioUI.seek.style.setProperty('--p', pct + '%');
+      } else {
+        audioUI.seek.value = 0;
+        audioUI.seek.style.setProperty('--p', '0%');
+      }
+    }
+
+    function resetAudio(){
+      lagu.pause();
+      try { lagu.currentTime = 0; } catch(e) {}
+      audioPlaying = false;
+      setPlayIcon(false);
+      statusTxt.innerText = "Online";
+      updateSeekUI();
+    }
+
+    function buatAudioBubble(judul){
+      const div = document.createElement('div');
+      div.className = 'message him audio-bubble';
+
+      div.innerHTML = `
+        <div class="audio-card">
+          <button class="icon-btn play" type="button" aria-label="Play/Pause">${PLAY_SVG}</button>
+          <div class="audio-info">
+            <div class="audio-title">${judul || 'Lagu buat Za 💗'}</div>
+            <div class="audio-time">
+              <span class="tcur">0:00</span>
+              <span class="tdur">0:00</span>
+            </div>
+            <input class="audio-seek" type="range" min="0" max="1000" value="0" />
+          </div>
+        </div>
+      `;
+
+      const btnPlay = div.querySelector('.icon-btn.play');
+      const seek = div.querySelector('.audio-seek');
+      const tCur = div.querySelector('.tcur');
+      const tDur = div.querySelector('.tdur');
+
+      audioUI = { btnPlay, seek, tCur, tDur };
+
+      lagu.addEventListener('loadedmetadata', () => updateSeekUI(), { once:true });
+
+      btnPlay.addEventListener('click', async () => {
+        try{
+          if(!audioPlaying){
+            await lagu.play(); // cuma play kalau user klik
+            audioPlaying = true;
+            setPlayIcon(true);
+            statusTxt.innerText = "Lagi dengerin lagu… 🎶";
+          }else{
+            lagu.pause();
+            audioPlaying = false;
+            setPlayIcon(false);
+            statusTxt.innerText = "Online";
+          }
+        }catch(e){ console.log(e); }
+      });
+
+      seek.addEventListener('pointerdown', () => { seeking = true; });
+      seek.addEventListener('pointerup', () => { seeking = false; });
+
+      seek.addEventListener('input', () => {
+        const dur = lagu.duration || 0;
+        const pct = (Number(seek.value) / 1000);
+        seek.style.setProperty('--p', (pct * 100) + '%');
+        if(dur > 0) tCur.textContent = fmtTime(dur * pct);
+      });
+
+      seek.addEventListener('change', () => {
+        const dur = lagu.duration || 0;
+        if(dur > 0){
+          const pct = (Number(seek.value) / 1000);
+          lagu.currentTime = dur * pct;
+        }
+        updateSeekUI();
+      });
+
+      lagu.addEventListener('timeupdate', () => {
+        if(!audioUI) return;
+        if(seeking) return;
+        updateSeekUI();
+      });
+
+      lagu.addEventListener('ended', () => resetAudio());
+      updateSeekUI();
+      return div;
+    }
+
+    function balasanMas(){
+      if(index >= pesanMas.length){
+        statusTxt.innerText = "Selesai ❤️";
+        return;
+      }
+
+      setTyping(true);
+
+      const current = pesanMas[index];
+      let delay = current.type === 'text' ? current.content.length * 45 : 1200;
+      if(delay < 850) delay = 850;
+
+      setTimeout(() => {
+        setTyping(false);
+
+        let div;
+        if(current.type === 'image'){
+          div = document.createElement('div');
+          div.className = 'message him image-bubble';
+          div.innerHTML = `<img src="${current.content}" alt="Foto">`;
+        } else if(current.type === 'audio'){
+          lagu.src = current.content;
+          lagu.load();
+          audioPlaying = false;
+          div = buatAudioBubble(current.title);
+        } else {
+          div = document.createElement('div');
+          div.className = 'message him';
+          div.innerText = current.content;
+        }
+
+        chatArea.insertBefore(div, typing);
+        index++;
+        scrollBawah();
+
+        setTimeout(balasanMas, 850);
+      }, delay);
+    }
+
+    function lockChat(){
+      inputPesan.disabled = true;
+      btnKirim.disabled = true;
+      statusTxt.innerText = "End.";
+    }
+
+    function kirimChat(){
+      if(btnKirim.disabled) return;
+
+      const pesanUser = inputPesan.value.trim();
+      if(!pesanUser) return;
+
+      addBubble('me', pesanUser);
+      inputPesan.value = "";
+
+      if(verified) return;
+
+      setTyping(true);
+      setTimeout(() => {
+        setTyping(false);
+
+        if(isValidNickname(pesanUser)){
+          verified = true;
+          addBubble('him', "Haiii sayang 😚");
+          addBubble('him', "Mas mulai yaa…");
+
+          inputContainer.style.display = "none";
+          setTimeout(balasanMas, 900);
+          return;
+        }
+
+        if(wrongCount === 0){
+          addBubble('him', "Salah chat?");
+          wrongCount++;
+          return;
+        }
+
+        if(wrongCount === 1){
+          addBubble('him', "Oke");
+          wrongCount++;
+          return;
+        }
+
+        addBubble('him', "Udah bro");
+        wrongCount++;
+        lockChat();
+      }, 550);
+    }
+
+    btnKirim.onclick = kirimChat;
+    inputPesan.onkeypress = (e) => { if(e.key === 'Enter') kirimChat(); };
+    setTimeout(() => inputPesan.focus(), 300);
+  </script>
+</body>
+</html>
